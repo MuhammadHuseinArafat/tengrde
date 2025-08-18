@@ -1,12 +1,12 @@
 import sys 
-def indeks_nilai_min(array: list[int], indeks_awal:int,int, n:int) -> int:
+def indeks_nilai_min(array: list[int], indeks_awal:int, n:int) -> int:
     nilai_min = array[indeks_awal]
     indeks_min = indeks_awal
     
     for i in range(indeks_min + 1, n):
         if array[i] < nilai_min:
-            nilai_min = array[i]
             indeks_min = i
+            nilai_min = array[i]
     return indeks_min
 
 def selection_sort(array: list[int], n: int) -> None:
@@ -16,20 +16,20 @@ def selection_sort(array: list[int], n: int) -> None:
         array[i], array[indeks] = array[indeks], array[i]
         
 def main () -> None:
-    n = int(input("Masukkan jumlah elemen yan akan diurutkan: "))
+    n = int(input("Masukkan jumlah elemen yang akan diurutkan: "))
     A = []
     
     for i in range(n):
         elemen = int(input(f"Masukkan elemen ke-{i+1}: "))
         A.append(elemen)
         
-        selection_sort(A, n)
+    selection_sort(A, n)
         
         
-        print("Hasil Pengurutan Pilian: ", end="")
-        for elemen in A: 
-            print(elemen, end=" ")
-        print() 
+    print("Hasil Pengurutan Pilian: ", end="")
+    for elemen in A: 
+        print(elemen, end=" ")
+    print() 
         
 if __name__ == "__main__":
         main ()
